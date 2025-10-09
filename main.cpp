@@ -1,33 +1,17 @@
-#include <iostream>
-using namespace std;
-
 int main() {
-    float temperature, convertedTemperature;
-    int choice;
-
-    cout << "選擇轉換方式:" << endl;
-    cout << "1. 華氏轉換為攝氏" << endl;
-    cout << "2. 攝氏轉換為華氏" << endl;
-    cout << "請輸入選擇 (1 或 2): ";
-    cin >> choice;
-
-    if (choice == 1) {
-        // 華氏轉攝氏: (華氏 - 32) * 5/9 = 攝氏
-        cout << "請輸入華氏溫度: ";
-        cin >> temperature;
-        convertedTemperature = (temperature - 32) * 5 / 9;
-        cout << "轉換後的攝氏溫度: " << convertedTemperature << "°C" << endl;
+   
+    int score1, score2, score3;
+    cout << "請輸入3次分數(0~100): ";
+    cin >> score1 >> score2 >> score3;
+    double averageScore = (score1 + score2 + score3)/3;
+    if (score1 < 40 || score2 < 40 || score3 < 40) {
+        cout << "不及格\n";
+    } else if (averageScore >= 60) {
+        cout << "你及格\n";
+    } else if (averageScore < 60) {
+        cout << "不及格\n";
     }
-    else if (choice == 2) {
-        // 攝氏轉華氏: 攝氏 * 9/5 + 32 = 華氏
-        cout << "請輸入攝氏溫度: ";
-        cin >> temperature;
-        convertedTemperature = (temperature * 9 / 5) + 32;
-        cout << "轉換後的華氏溫度: " << convertedTemperature << "°F" << endl;
-    }
-    else {
-        cout << "無效的選擇!" << endl;
-    }
+    cout << "你的平均為: \a" << averageScore;
 
     return 0;
 }
